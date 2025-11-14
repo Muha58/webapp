@@ -14,6 +14,11 @@ import uuid
 import os
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+
+
 import requests
 
 from sqlalchemy import create_engine, Column, Integer, String
@@ -24,7 +29,7 @@ app = FastAPI()
 # Шаблоны и статика
 templates = Jinja2Templates(directory="templates")
 app.mount("/static", StaticFiles(directory="static"), name="static")
-
+pdfmetrics.registerFont(TTFont("TimesNewRoman", "fonts/TimesNewRoman.ttf"))
 # ---------------- БАЗА ДАННЫХ ----------------
 
 DATABASE_URL = "sqlite:///./app.db"
@@ -352,6 +357,20 @@ async def main_page(request: Request):
         {"request": request, "documents": DOCUMENTS},
     )
 
+@app.get("/document/{doc_id}", response_class=HTMLResponse)
+async def view_document(doc_id: str, request: Request):
+    doc = DOCUMENTS.get(doc_id)
+    if not doc:
+        return HTMLResponse("Документ не найден", status_code=404)
+
+    return templates.TemplateResponse(
+        "document_view.html",
+        {
+            "request": request,
+            "doc": doc,
+        },
+    )
+
 
 @app.get("/document/new", response_class=HTMLResponse)
 async def new_document_page(request: Request):
@@ -397,8 +416,7 @@ async def generate_pdf(doc_id: str):
 
     c.setFont("Helvetica-Bold", 16)
     c.drawString(50, height - 80, doc.get("doc_type", "Документ"))
-    c.setFont("Helvetica", 12)
-
+    c.setFont("TimesNewRoman", 14)
     y = height - 120
 
     if kind == "leave":
@@ -458,32 +476,6 @@ async def generate_pdf(doc_id: str):
 
 
 
-@app.get("/document/{doc_id}/pdf")
-async def generate_pdf(doc_id: str):
-    doc = DOCUMENTS.get(doc_id)
-    if not doc:
-        return HTMLResponse("Документ не найден", status_code=404)
-
-    # Генерация простого PDF
-    filename = f"{doc_id}.pdf"
-    filepath = os.path.join("static", filename)
-
-    c = canvas.Canvas(filepath, pagesize=A4)
-    width, height = A4
-
-    c.setFont("Helvetica-Bold", 16)
-    c.drawString(50, height - 80, f"Документ: {doc['title']}")
-
-    c.setFont("Helvetica", 12)
-    c.drawString(50, height - 120, f"Тип документа: {doc['doc_type']}")
-    c.drawString(50, height - 140, f"Подписант: {doc['signer_name']}")
-    c.drawString(50, height - 160, f"Тип подписи: {doc['signature_type']}")
-    c.drawString(50, height - 190, f"Статус: {doc['status']}")
-
-    c.showPage()
-    c.save()
-
-    return FileResponse(filepath, media_type="application/pdf", filename=filename)
 
 
 @app.post("/document/{doc_id}/send")
