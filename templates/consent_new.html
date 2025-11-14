@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Согласие</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>Согласие на обработку персональных данных</h1>
+
+    <form method="post" action="/document/consent/new">
+        <label>ФИО работника</label>
+        <input type="text" name="full_name" required>
+
+        <label>Паспортные данные</label>
+        <input type="text" name="passport_data" required>
+
+        <label>Адрес регистрации/проживания</label>
+        <input type="text" name="address" required>
+
+        <label>Работодатель (организация)</label>
+        <input type="text" name="employer_name" required>
+
+        <label>Дата документа</label>
+        <input type="date" name="doc_date" required>
+
+        <button type="submit">Создать согласие</button>
+    </form>
+
+    <a href="/main">← Назад</a>
+</div>
+</body>
+</html>

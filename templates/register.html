@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>Регистрация пользователя</h1>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/register">
+        <label>Логин</label>
+        <input type="text" name="username" required>
+
+        <label>Пароль</label>
+        <input type="password" name="password" required>
+
+        <label>ФИО (необязательно)</label>
+        <input type="text" name="full_name">
+
+        <label>Роль</label>
+        <select name="role">
+            <option value="user">Обычный пользователь</option>
+            <option value="baker">Пекарь</option>
+            <option value="seller">Продавец</option>
+            <option value="branch_director">Директор филиала</option>
+            <option value="chief">Начальник</option>
+            <option value="fin_director">Финансовый директор</option>
+            <option value="accountant">Бухгалтер</option>
+            <option value="admin">Администратор</option>
+        </select>
+
+        <button type="submit">Зарегистрировать</button>
+    </form>
+
+    <a href="/">← Назад к авторизации</a>
+</div>
+</body>
+</html>

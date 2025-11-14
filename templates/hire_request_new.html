@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заявление на приём</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>Заявление на приём на работу</h1>
+
+    <form method="post" action="/document/hire/new">
+        <label>ФИО</label>
+        <input type="text" name="full_name" required>
+
+        <label>Желаемая должность</label>
+        <input type="text" name="desired_position" required>
+
+        <label>Телефон</label>
+        <input type="text" name="phone" required>
+
+        <label>Адрес проживания</label>
+        <input type="text" name="address">
+
+        <label>Дата, с которой прошу принять на работу</label>
+        <input type="date" name="start_date" required>
+
+        <label>Желаемый размер оплаты труда (необязательно)</label>
+        <input type="text" name="salary_expectation">
+
+        <label>Кому адресовано (руководитель)</label>
+        <select name="approver_name" required>
+            <option value="">Выберите получателя</option>
+            <option value="Генеральный директор">Генеральный директор</option>
+            <option value="Директор филиала">Директор филиала</option>
+            <option value="Начальник производства">Начальник производства</option>
+            <option value="Финансовый директор">Финансовый директор</option>
+            <option value="Главный бухгалтер">Главный бухгалтер</option>
+            <option value="Отдел кадров">Отдел кадров</option>
+        </select>
+
+        <button type="submit">Создать заявление</button>
+    </form>
+
+    <a href="/main">← Назад</a>
+</div>
+</body>
+</html>

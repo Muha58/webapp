@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заявление на отпуск</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>Заявление на отпуск</h1>
+
+    <form method="post" action="/document/leave/new">
+        <label>ФИО сотрудника</label>
+        <input type="text" name="full_name" required>
+
+        <label>Должность</label>
+        <input type="text" name="position" required>
+
+        <label>Подразделение</label>
+        <input type="text" name="department">
+
+        <label>Тип отпуска</label>
+        <input type="text" name="leave_type" placeholder="Ежегодный оплачиваемый, без содержания и т.п." required>
+
+        <label>Дата начала отпуска</label>
+        <input type="date" name="start_date" required>
+
+        <label>Дата окончания отпуска</label>
+        <input type="date" name="end_date" required>
+
+        <label>Причина (необязательно)</label>
+        <input type="text" name="reason">
+
+        <label>Кому адресовано (руководитель)</label>
+        <select name="approver_name" required>
+            <option value="">Выберите получателя</option>
+            <option value="Генеральный директор">Генеральный директор</option>
+            <option value="Директор филиала">Директор филиала</option>
+            <option value="Начальник производства">Начальник производства</option>
+            <option value="Финансовый директор">Финансовый директор</option>
+            <option value="Главный бухгалтер">Главный бухгалтер</option>
+            <option value="Отдел кадров">Отдел кадров</option>
+        </select>
+
+        <button type="submit">Создать заявление</button>
+    </form>
+
+    <a href="/main">← Назад</a>
+</div>
+</body>
+</html>

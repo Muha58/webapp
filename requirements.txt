@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+reportlab
+requests
+SQLAlchemy
+google-api-python-client
+google-auth
+google-auth-httplib2
+google-auth-oauthlib

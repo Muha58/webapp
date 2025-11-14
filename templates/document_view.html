@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ doc.title }}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script>
+        async function sendForSign(docId) {
+            const res = await fetch(`/document/${docId}/send`, {
+                method: "POST"
+            });
+            const data = await res.json();
+            if (data.ok) {
+                alert("Документ отправлен на подпись!");
+                location.reload();
+            } else {
+                alert("Ошибка отправки");
+            }
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <h1>{{ doc.title }}</h1>
+    <p><b>Тип:</b> {{ doc.doc_type }}</p>
+    <p><b>Подписант:</b> {{ doc.signer_name }}</p>
+    <p><b>Тип подписи:</b> {{ doc.signature_type }}</p>
+    <p><b>Статус:</b> {{ doc.status }}</p>
+
+    {% if doc.fields %}
+        <h2>Данные документа</h2>
+        <ul>
+            {% for key, value in doc.fields.items() %}
+                <li><b>{{ key }}:</b> {{ value }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <a class="btn" href="/document/{{ doc.id }}/pdf">Скачать PDF</a>
+    <button class="btn" onclick="sendForSign('{{ doc.id }}')">Отправить на подпись</button>
+
+    <br><br>
+    <a href="/main">← Назад к списку</a>
+</div>
+</body>
+</html>

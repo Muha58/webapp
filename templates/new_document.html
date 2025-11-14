@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Новый документ</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>Создание черновика документа</h1>
+
+    <form method="post" action="/document/new">
+        <label>Название документа</label>
+        <input type="text" name="title" required>
+
+        <label>Тип документа</label>
+        <input type="text" name="doc_type" placeholder="Например: Договор, Заявление" required>
+
+        <label>Кто должен подписать</label>
+        <input type="text" name="signer_name" placeholder="Имя/должность" required>
+
+        <label>Тип подписи</label>
+        <select name="signature_type" required>
+            <option value="simple">Простая подпись</option>
+            <option value="ecp_one">ЭЦП (одна сторона)</option>
+            <option value="ecp_two">ЭЦП (две стороны)</option>
+        </select>
+
+        <button type="submit">Сохранить черновик</button>
+    </form>
+
+    <a href="/main">← Назад</a>
+</div>
+</body>
+</html>
